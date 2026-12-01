@@ -49,6 +49,7 @@ Odi is a wellbeing and productivity assistant, **not a medical device**: it neve
 - **BLE setup service** (NimBLE GATT, LE Secure Connections with numeric comparison, bonded reconnection) and an MQTT device protocol with versioned JSON messages and golden test fixtures.
 - **On-device wake word:** a custom "Hey Odi" streaming model (microWakeWord, TensorFlow → int8 TFLite Micro, 62 KB, ~25k MACs per 30 ms inference) trained on a synthetic Turkish data pipeline with hard negatives ("Hey Kodi", "Hey Odin", …); threshold chosen from my own false-accept / false-reject evaluation. Streaming voice over WSS with Opus audio.
 - Safety by design: servo power is cut by a hardware heartbeat latch (< 100 ms), independent of Wi-Fi, apps and AI; servo start-up is sequenced and the current budget follows battery voltage; the microphone has a hardware kill switch.
+- **Audio front end:** two-microphone acoustic echo cancellation (ESP-SR) using the speaker signal as reference, so the wake word still works while Odi is talking; a power limiter keeps the 8 Ω speaker under 1 W.
 - Bring-up console (esp_console) with drivers for the charger, fuel gauge, IMU, servo driver and distance sensors, ready for first hardware tests.
 - **Over-the-air updates:** dual-slot OTA with SHA-256 and version checks, battery and session guards, self-test on first boot and automatic rollback; progress and failure reasons are reported to the apps.
 - **Per-device X.509 identity:** the key pair is generated on the robot and never leaves it; certificates are signed by an environment-specific intermediate CA (offline root), the broker accepts only mutual-TLS clients, and certificates renew themselves before expiry.
@@ -107,7 +108,7 @@ Odi is a wellbeing and productivity assistant, **not a medical device**: it neve
 
 ### Cloud and web
 - **Supabase** (Postgres, Row Level Security, Realtime, pg_cron) with versioned migrations tested against an in-memory Postgres.
-- Deployment ready for an EU VPS: Docker Compose stack (Mosquitto with mTLS and per-device ACLs, Caddy with automatic certificates), hardened server setup script, health endpoints, backups.
+- Deployment ready for an EU VPS, rehearsed end to end in Docker (mutual TLS, per-device ACLs, WebSocket voice, token replay protection, health checks): Docker Compose stack (Mosquitto with mTLS and per-device ACLs, Caddy with automatic certificates), hardened server setup script, health endpoints, backups.
 - **TypeScript** MQTT bridge, a device-certificate provisioning service, a virtual robot for end-to-end tests, and a **voice gateway** (WebSocket audio, streaming STT/TTS, LLM tool calls mapped to device commands, safety layer).
 - **Next.js** web panel: dashboard, sessions, alarms, history, setup wizard and a privacy center with data export and scheduled deletion.
 
