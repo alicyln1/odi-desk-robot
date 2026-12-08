@@ -92,25 +92,49 @@ Odi is a wellbeing and productivity assistant, **not a medical device**: it neve
 - Live device state over Realtime, optimistic updates with rollback, offline command queue and local cache.
 - Device capabilities: BLE onboarding flow, HealthKit / Health Connect daily summaries (raw health data never leaves the phone), Deep Focus with Focus Filters / Do Not Disturb rules, Live Activity and ongoing notifications, background sync.
 - Shared design tokens and 600+ localized strings generated for both platforms from one source.
+- Accessibility checked on both platforms: Dynamic Type / font scale up to the largest sizes, VoiceOver and TalkBack labels, dark mode, narrow screens.
 
+<p align="center"><b>iOS</b></p>
 <p align="center">
-  <img src="assets/app/ios-home.png" width="18%" alt="Home">
-  <img src="assets/app/ios-session.png" width="18%" alt="Session">
-  <img src="assets/app/ios-alarms.png" width="18%" alt="Alarms">
-  <img src="assets/app/ios-history.png" width="18%" alt="History">
-  <img src="assets/app/ios-settings.png" width="18%" alt="Settings">
+  <img src="assets/app/ios-home.png" width="18%" alt="iOS home: device status, quick actions, today and open alarms">
+  <img src="assets/app/ios-session.png" width="18%" alt="iOS active focus session">
+  <img src="assets/app/ios-alarms.png" width="18%" alt="iOS alarms and countdowns">
+  <img src="assets/app/ios-history.png" width="18%" alt="iOS history metrics">
+  <img src="assets/app/ios-settings.png" width="18%" alt="iOS settings">
 </p>
 <p align="center">
+  <img src="assets/app/ios-home-dark.png" width="18%" alt="iOS home in dark mode">
+  <img src="assets/app/ios-login.png" width="18%" alt="iOS sign-in">
   <img src="assets/app/ios-ota-update.png" width="18%" alt="Firmware update progress">
   <img src="assets/app/ios-station-settings.png" width="18%" alt="Base station settings">
 </p>
-<p align="center"><sub>iOS app in demo-data mode (Turkish UI).</sub></p>
+<p align="center"><b>Android</b></p>
+<p align="center">
+  <img src="assets/app/android-home.png" width="15%" alt="Android home">
+  <img src="assets/app/android-session.png" width="15%" alt="Android active focus session">
+  <img src="assets/app/android-alarms.png" width="15%" alt="Android alarms">
+  <img src="assets/app/android-history.png" width="15%" alt="Android history metrics">
+  <img src="assets/app/android-settings.png" width="15%" alt="Android settings">
+  <img src="assets/app/android-login.png" width="15%" alt="Android sign-in">
+</p>
+<p align="center"><sub>Both apps in demo-data mode (Turkish UI). Same screens, same data rules, built natively on each platform.</sub></p>
 
 ### Cloud and web
 - **Supabase** (Postgres, Row Level Security, Realtime, pg_cron) with versioned migrations tested against an in-memory Postgres.
 - Deployment ready for an EU VPS, rehearsed end to end in Docker (mutual TLS, per-device ACLs, WebSocket voice, token replay protection, health checks): Docker Compose stack (Mosquitto with mTLS and per-device ACLs, Caddy with automatic certificates), hardened server setup script, health endpoints, backups.
 - **TypeScript** MQTT bridge, a device-certificate provisioning service, a virtual robot for end-to-end tests, and a **voice gateway** (WebSocket audio, streaming STT/TTS, LLM tool calls mapped to device commands, safety layer).
-- **Next.js** web panel: dashboard, sessions, alarms, history, setup wizard and a privacy center with data export and scheduled deletion.
+- **Next.js** web panel: dashboard, sessions, alarms, history, setup wizard and a privacy center with data export and scheduled deletion. Automated WCAG checks (axe-core) run on every page.
+
+<p align="center">
+  <img src="assets/app/web-overview.png" width="49%" alt="Web panel overview: device status, countdown, today and open alarms">
+  <img src="assets/app/web-session.png" width="49%" alt="Web panel focus session with technique guide">
+</p>
+<p align="center">
+  <img src="assets/app/web-alarms.png" width="32%" alt="Web panel alarms and countdown presets">
+  <img src="assets/app/web-history.png" width="32%" alt="Web panel history metrics and session table">
+  <img src="assets/app/web-settings.png" width="32%" alt="Web panel settings">
+</p>
+<p align="center"><sub>Web panel in demo-data mode.</sub></p>
 
 ## Validation
 
